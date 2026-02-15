@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Космическое Путешествие</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Orbitron', monospace;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Звездный фон */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        /* Навигация */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Главный экран */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: radial-gradient(ellipse at center, #1a1a2e 0%, #000 100%);
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #fff, #00ffff, #ff00ff, #fff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient 3s linear infinite;
+        }
+
+        @keyframes gradient {
+            to { background-position: 200% center; }
+        }
+
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .planet1 {
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle at 30% 30%, #ff6b6b, #4a0080);
+            top: 20%;
+            right: 10%;
+        }
+
+        .planet2 {
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle at 30% 30%, #4ecdc4, #1a535c);
+            bottom: 20%;
+            left: 10%;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Секции */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section h2 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #00ffff;
+        }
+
+        .galaxy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .galaxy-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .galaxy-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 255, 255, 0.1), transparent);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            to { transform: rotate(360deg); }
+        }
+
+        .galaxy-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 255, 255, 0.3);
+        }
+
+        .rocket {
+            position: fixed;
+            bottom: -100px;
+            left: 10%;
+            width: 50px;
+            height: 100px;
+            background: linear-gradient(to top, #ff6b6b, #ffd93d);
+            clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+            animation: launch 10s infinite;
+        }
+
+        @keyframes launch {
+            0% { bottom: -100px; }
+            20% { bottom: 110vh; }
+            100% { bottom: 110vh; }
+        }
+
+        .meteor {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: white;
+            box-shadow: 0 0 10px white;
+            animation: meteor 3s linear infinite;
+        }
+
+        @keyframes meteor {
+            from {
+                transform: translate(0, -100vh);
+                opacity: 1;
+            }
+            to {
+                transform: translate(100vw, 100vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <nav>
+        <div class="nav-content">
+            <div class="logo">🚀 COSMOS</div>
+            <div style="display: flex; gap: 2rem;">
+                <a href="#planets" style="color: #00ffff; text-decoration: none;">Планеты</a>
+                <a href="#galaxies" style="color: #00ffff; text-decoration: none;">Галактики</a>
+                <a href="#exploration" style="color: #00ffff; text-decoration: none;">Исследования</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="planet planet1"></div>
+        <div class="planet planet2"></div>
+        <div class="hero-content">
+            <h1>КОСМИЧЕСКОЕ ПРОСТРАНСТВО</h1>
+            <p style="font-size: 1.5rem; opacity: 0.8;">Исследуй бесконечную вселенную</p>
+        </div>
+    </div>
+
+    <div class="rocket"></div>
+    <div class="meteor" style="top: 10%; left: 20%;"></div>
+    <div class="meteor" style="top: 30%; left: 60%; animation-delay: 1s;"></div>
+    <div class="meteor" style="top: 50%; left: 80%; animation-delay: 2s;"></div>
+
+    <section class="section" id="planets">
+        <h2>ПЛАНЕТЫ СОЛНЕЧНОЙ СИСТЕМЫ</h2>
+        <div class="galaxy-grid">
+            <div class="galaxy-card">
+                <h3 style="color: #ffd93d;">☀️ Солнце</h3>
+                <p>Звезда в центре нашей системы. Температура поверхности: 5,500°C</p>
+            </div>
+            <div class="galaxy-card">
+                <h3 style="color: #8b7355;">🌍 Земля</h3>
+                <p>Наш дом. Единственная известная планета с жизнью</p>
+            </div>
+            <div class="galaxy-card">
+                <h3 style="color: #ff6b6b;">🔴 Марс</h3> 
+                <p>Красная планета. Будущий дом человечества</p>
+            </div>
+            <div class="galaxy-card">
+                <h3 style="color: #ffa500;">🟠 Юпитер</h3>
+                <p>Крупнейшая планета. Имеет 79 спутников</p>
+            </div>
+            <div class="galaxy-card">
+                <h3 style="color: #ffd700;">💫 Сатурн</h3>
+                <p>Планета с кольцами. Плотность меньше воды</p>
+            </div>
+            <div class="galaxy-card">
+                <h3 style="color: #4ecdc4;">🔵 Нептун</h3>
+                <p>Самая дальняя планета. Ветры до 2100 км/ч</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="galaxies">
+        <h2>ГАЛАКТИКИ</h2>
+        <div class="galaxy-grid">
+            <div class="galaxy-card">
+                <h3>🌌 Млечный Путь</h3>
+                <p>Наша галактика содержит 200-400 миллиардов звезд</p>
+            </div>
+            <div class="galaxy-card">
+                <h3>🌀 Андромеда</h3>
+                <p>Ближайшая крупная галактика. Столкнется с нашей через 4.5 млрд лет</p>
+            </div>
+            <div class="galaxy-card">
+                <h3>✨ Туманность Ориона</h3>
+                <p>Рождающая звезды туманность на расстоянии 1344 световых лет</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Создаем звезды
+        for(let i = 0; i < 200; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.width = Math.random() * 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.animationDelay = Math.random() * 3 + 's';
+            document.getElementById('stars').appendChild(star);
+        }
+    </script>
+</body>
+</html>
